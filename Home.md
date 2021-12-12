@@ -48,11 +48,7 @@ The user needs automatic benchmarks to assess the validity of the downloaded dat
 
 ***
 
-MuRAT does all this, allowing the user to output models of volcanic structures given by how seismic energy is lost in the medium:
-
-[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/muratcf.png]]
-
-These images are incredibly meaningful once correct data processing and inversions are applied, as they exploit the sensitivity of propagating energy to fluids, fractures and melt.
+MuRAT does all this, allowing the user to output models of volcanic structures given by how seismic energy is lost in the medium. These images are incredibly meaningful once correct data processing and inversions are applied, as they exploit the sensitivity of propagating energy to fluids, fractures and melt.
 
 <a name="principles" />
 
