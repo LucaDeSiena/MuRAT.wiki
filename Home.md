@@ -1,4 +1,4 @@
-[[./img/muratlogo.jpg]]
+[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/muratlogo.jpg]]
 
 1. <a href="#what">What Is MuRAT?</a>
 1. <a href="#purpose">What Is MuRAT For?</a>
