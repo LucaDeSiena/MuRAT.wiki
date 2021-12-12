@@ -55,6 +55,7 @@ MuRAT does all this, allowing the user to output models of volcanic structures g
 These images are incredibly meaningful once correct data processing and inversions are applied, as they exploit the sensitivity of propagating energy to fluids, fractures and melt.
 
 <a name="principles" />
+
 ## What Design Principles Underlie MuRAT?
 
 Hystrix works by:
