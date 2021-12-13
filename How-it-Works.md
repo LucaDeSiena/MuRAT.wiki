@@ -34,6 +34,21 @@ The first step is to download `MuRAT` from `GitHub` at <https://github.com/LucaD
 
 ### 2. Prepare data
 
+The second step is to prepare your data. MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored into a single folder and corrected for the instrument function:
+
+[/img/Murat_sacData.png]
+
+The files must have populated headers. Your SAC headers get tested anyway and the result is shown in an excel file named `Header.xls`.
+
+[/img/DataHeader.png]
+
+The code takes from the header the following fields:
+***a)*** The P-wave picking in the reference time of the waveform;
+***b)*** The coordinates of the event;
+***c)*** The coordinates of the station;
+***d)*** The origin time of the event (optional).
+
+You can use the utility `Murat_changeHdr.m`, located in the `Utilities_Matlab`, to change the header of single files.
 <a name="flow3" />
 
 ### 3. Look at testing results
