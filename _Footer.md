@@ -1,2 +1,1 @@
-**A Project from the Volcano Imaging Group**
-[The Group](https://www.lucadesiena.com)
+**A Project from the [Volcano Imaging Group](https://www.lucadesiena.com)**
