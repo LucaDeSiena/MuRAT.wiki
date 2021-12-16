@@ -42,17 +42,21 @@ The files must have populated headers. Your SAC headers get tested anyway and th
 
 [/img/DataHeader.png]
 
-The code takes from the header the following fields:
-***a)*** The P-wave picking in the reference time of the waveform;
-***b)*** The coordinates of the event;
-***c)*** The coordinates of the station;
-***d)*** The origin time of the event (optional).
+However, the folder `Utilities_Matlab` contains the function `Murat_testAll`. Use it with the path of the data folder to obtain `Header.xls` and check that the following fields are correct:
+***a)*** The P-wave picking in the reference time of the waveform (in seconds);
+***b)*** The coordinates of the event in degrees - beware, *the earthquake depth must be in kilometers*;
+***c)*** The coordinates of the station - beware, *the station elevation must be in meters*;
+***d)*** The origin time of the event (optional) in seconds.
 
 You can use the utility `Murat_changeHdr.m`, located in the `Utilities_Matlab`, to change the header of single files.
 <a name="flow3" />
 
 ### 3. Look at testing results
 
+After you run the code, look at the folder `Results/Tests`. Inside, you will find several figures that allow you to test how good your data and inversion are. Go to the page [Testing](https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png) to undertsand how to read these figures.
+
 <a name="flow4" />
 
-### 4. Look at testing results
+### 4. Look at results
+
+After you run the code, look at the oher folder created by the Testing.Go to the page [Results](https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png) to undertsand how to read these figures and files.
