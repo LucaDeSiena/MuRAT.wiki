@@ -10,7 +10,7 @@
 <a name='Input'/>
 
 ## Input
-Building the input file requires an understanding of the theory underlying the three techniques. In <a href="https://github.com/LucaDeSiena/MuRAT/blob/master/Documentation_MuRAT.pdf">the Official Documentation</a>, chapters 2-4 are dedicated just to this theory. A detailed description of each input is inside each of the provided input files. A shortest descripion can be found in this wiki at <a href="https://github.com/LucaDeSiena/MuRAT/wiki/Operations">the Input File page</a>.
+Building the input file requires an understanding of the theory underlying the three techniques. In <a href="https://github.com/LucaDeSiena/MuRAT/blob/master/Documentation_MuRAT.pdf">the Official Documentation</a>, chapters 2-4 are dedicated just to this theory. A detailed description of each input is inside each of the provided input files. A shortest descripion can be found in this wiki at <a href="https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files">the Input File page</a>.
 
 <a name='Analyses'/>
 
