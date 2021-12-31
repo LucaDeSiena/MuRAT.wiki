@@ -14,8 +14,7 @@
 
 The following diagram shows a possible workflow to obtain attenuation maps with MuRAT:
 
-<a href="img/murat_flow.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png]]
-_(Click for larger view)_ </a>
+<a href="img/murat_flow.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png]] </a>
 
 The following sections will explain this flow in greater detail:
 
@@ -36,11 +35,11 @@ The first step is to download `MuRAT` from `GitHub` at <https://github.com/LucaD
 
 The second step is to prepare your data. MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored into a single folder and corrected for the instrument function:
 
-[/img/Murat_sacData.png]
+<a href="img/Murat_sacData">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/Murat_sacData.png]] </a>
 
 The files must have populated headers. Your SAC headers get tested anyway and the result is shown in an excel file named `Header.xls`.
 
-[/img/DataHeader.png]
+<a href="img/DataHeader">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/DataHeader.png]] </a>
 
 However, the folder `Utilities_Matlab` contains the function `Murat_testAll`. Use it with the path of the data folder to obtain `Header.xls` and check that the following fields are correct:
 ***a)*** The P-wave picking in the reference time of the waveform (in seconds);
