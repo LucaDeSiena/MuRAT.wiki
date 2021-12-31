@@ -15,7 +15,7 @@ After running, MuRAT produces a `Tests` folder. Inside, you will find several fi
 <a name='Peak-Delays'/>
 
 ### Peak delays
-The hypotheses behind peak-delay imaging is that peaks increase vs travel times. The igure \ref{Fig: PDAnalysis} **PD\_analysis\_frequency** figuresallow you to compare the differences (and problems) coming from peak-delay analysis. The user needs to check the fit of the peak-delay behaviour to a line in order to apply the regionalization procedure.
+The hypotheses behind peak-delay imaging is that peaks increase vs travel times. The figure **PD\_analysis\_frequency** allows you to compare the differences (and problems) coming from peak-delay analysis. The user needs to check the fit of the peak-delay behaviour to a line in order to apply the regionalization procedure.
 
 <a name='Coda'/>
 
@@ -34,4 +34,4 @@ The coda-normalisation method requires the use of direct waves that decay linear
 <a name='Damping'/>
 
 ### Damping
-The inversion for $Q_c$ and $Q$ requires to set damping and/or smoothing parameters for each frequency. The $L\_curve*$ figures show the relation between residual and norm of the solution, if using the \textit{regtools} \citep{hansen07}. Nevertheless, it is more sensible to employ the \textit{IRTools} \citep{gazzola19}, as they offer much better stability for large inversion problems and allow visualising a cost function considering both damping and smoothing \citep{rawlinson16}. In Fig.  \ref{Fig: Lcurve_MSH}, these two plots and corresponding cost functions are shown for the MSH dataset at 6 Hz. The $Q_c$ inversion is way more unstable, as hinted by the Picard condition (Fig. \ref{Fig: QcAnalysis_MSH}), as shown by the difference between minimisation parameters (two orders of magnitude). The red rectangle shows that damping and smoothing are basically the same for the $Q$ inversion, which solves the majority of the model parameters (Fig. \ref{Fig: CNAnalysis_MSH}, Picard condition). However, in both cases a minimum is reached.
+The inversion for Qc and Q requires to set damping and/or smoothing parameters for each frequency. The **L\_curve** figures show the relation between residual and norm of the solution, if using the *regtools*. Nevertheless, it is more sensible to employ the *IRTools* , as they offer much better stability for large inversion problems and allow visualising a cost function considering both damping and smoothing.
