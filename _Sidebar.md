@@ -3,8 +3,5 @@
 * [How it Works](https://github.com/LucaDeSiena/MuRAT/wiki/How-it-Works)
 * [How To Use](https://github.com/LucaDeSiena/MuRAT/wiki/How-To-Use)
 * [Input Files](https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files)
-* [Metrics](https://github.com/LucaDeSiena/MuRAT/wiki/Metrics-and-Monitoring)
-* [End-to-End Examples](https://github.com/LucaDeSiena/MuRAT/wiki/End-to-End-Examples)
-* [Migration Guide](https://github.com/LucaDeSiena/MuRAT/wiki/Migration-Guide)
 * [FAQ : General](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20General)
 * [FAQ : Operational](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20Operational)
