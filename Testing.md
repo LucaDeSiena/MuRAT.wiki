@@ -1,13 +1,10 @@
 ## Contents
 
-1. <a href="#TestTypes">Input MLX Files</a>
+1. <a href="#TestTypes">Test Filess</a>
 1. <a href="#Analyses">Video</a>
-1. <a href="#Curves">General Fields</a>
-1. <a href="#Plots">Peak Delay</a>
-1. <a href="#Direct">Direct-Wave Attenuation</a>
-1. <a href="#Coda">Coda-Wave Attenuation</a>
-1. <a href="#GeometryVelocity">Geometry and Velocity</a>
-1. <a href="#Inversion">Inversion</a>
+1. <a href="#Curves">Analyses</a>
+1. <a href="#Plots">Curves</a>
+1. <a href="#Direct">Plots</a>
 
 <a name='Videos'/>
 
@@ -40,7 +37,6 @@ The *Analyses* figures are a crucial output in MuRAT. They allow for assessing t
 <a name='Curves'/>
 
 ### Curves
-
 
 <a name='Plots'/>
 
