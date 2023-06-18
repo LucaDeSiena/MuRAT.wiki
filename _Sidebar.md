@@ -3,5 +3,6 @@
 * [How it Works](https://github.com/LucaDeSiena/MuRAT/wiki/How-it-Works)
 * [How To Use](https://github.com/LucaDeSiena/MuRAT/wiki/How-To-Use)
 * [Input Files](https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files)
+* [Testing](https://github.com/LucaDeSiena/MuRAT/wiki/Testing)
 * [FAQ : General](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20General)
 * [FAQ : Operational](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20Operational)
