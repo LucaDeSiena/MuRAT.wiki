@@ -25,7 +25,7 @@ The following sections will explain this flow in greater detail:
 
 ### 1. Download `MuRAT` and read the `readme.txt`
 
-The first step is to download `MuRAT` from `GitHub` at <https://github.com/LucaDeSiena/MuRAT>. If you are forking the code using GitHub Desktop, remember not to work in the GitHub folder: this must always give you the original code. MuRAT is constantly updated and you likely want to fetch solved bugs and new features upsteam. Create a test folder and start looking at the `readm.txt`e file. The file details all the steps necessary to build the input file. However, this wiki contains a [Create Input Page](https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png) dedicated to building your own input file for a given dataset.
+The first step is to download `MuRAT` from `GitHub` at <https://github.com/LucaDeSiena/MuRAT>. If you are forking the code using GitHub Desktop, remember not to work in the GitHub folder: this must always give you the original code. MuRAT is constantly updated and you likely want to fetch solved bugs and new features upsteam. Create a test folder and start looking at the `readme.txt`e file. The file details all the steps necessary to build the input file. However, this wiki contains a [Create Input Page](https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files) dedicated to building your own input file for a given dataset.
 
 <a name="PrepareData"/>
 

@@ -41,7 +41,7 @@ Setting the minimum and, especially, the maximum allows avoiding tracking phases
 
 ### Coda attenuation
 
-There are three methods to measure coda: using a constant start time (*'Constant'*), the peak amplitude (*'Peak'*) and a number multiplied by the travel time (*'Travel'*). The standard practice is to use the last option (e.g., *2tS*), however, coherent waves are often still in the corresponding window. The *'Peak'* option is used with active data in volcanics, as in that case the waveform becomes rapidly diffusive.
+There are three methods to measure coda attenuation: using a constant start time (*'Constant'*), the peak amplitude (*'Peak'*) and a number multiplied by the travel time (*'Travel'*). The standard practice is to use the last option (e.g., *2tS*), however, coherent waves are often still in the corresponding window. The *'Peak'* option is used with active data in volcanics, as in that case the waveform becomes rapidly diffusive.
 
 If the user has no idea of albedo or extinction length, he/she can use published values for the area or the crust. *Murat.input.kernelTreshold* must be set to find a compromise between accuracy of the kernels and computational costs. Setting it to 1 solves the forward kernels on the same grid used in the inversion: this is typically too coarse, e.g., to interpolate the poles of the kernes at source and station. The minimum value is set to two, with 4/8 providing the most accurate results.
 
@@ -65,6 +65,6 @@ The extension and number of nodes of the inversion grid are often changed throug
 
 ### Inversion
 
-The user choses if using the Regtools (*Murat.input.inversionMethod$ = 'Tikhonov'*) or IR Tools ( = *'Iterative'*), the two packages included in the code and necessary to invert for direct and coda attenuation. After the first run of MuRAT, a new folder (*Test*) will provide several figures that show either the residual vs norm function or a cost function that must be minimised. By selecting the corresponding parameter for each frequency, the user dampens the inversion.
+The user choses if using the Regtools (*Murat.input.inversionMethod$ = 'Tikhonov'*) or IR Tools ( = *'Iterative'* or *'Hybrid'*), the two packages included in the code and necessary to invert for direct and coda attenuation. After the first run of MuRAT, a new folder (*Test*) will provide several figures that show either the residual vs norm function or a cost function that must be minimised. By selecting the corresponding parameter for each frequency, the user dampens the inversion.
 
 The other inputs define the multiplication factor of the checkerboard test relative to node spacing (2 or 4) and the values of the alternating checkerboard anomalies. The inputs for the spike test define its location and value.
