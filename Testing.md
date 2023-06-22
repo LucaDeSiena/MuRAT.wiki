@@ -40,7 +40,7 @@ The *Analyses* figures allow for assessing the data quality and inversion (excep
 
 The *Curves* figures allow for assessing the correct damping for the inversion.
 
-<a href="img/L-curve_Qc_3_Hz.tif">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/L-curve_Qc_3_Hz.tif]] </a>
+<a href="img/L-curve_Qc_3_Hz.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/L-curve_Qc_3_Hz.png]] </a>
 
 <a name='Synthetic'/>
 
