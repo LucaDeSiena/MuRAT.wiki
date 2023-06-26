@@ -38,10 +38,14 @@ The *Analyses* figures allow for assessing the data quality and inversion (excep
 
 ### Curves
 
-The *Curves* figures allow for assessing the correct damping for the inversion.
+The *Curves* figures allow for assessing the correct damping for the inversion - you can pick a damping that minimises norm (left) or one that minimises its second derivative (right).
 
 <a href="img/L-curve_Qc_3_Hz.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/L-curve_Qc_3_Hz.png]] </a>
 
 <a name='Synthetic'/>
 
 ### Synthetic tests
+
+The *Checkerboard* and *Spike* figures show input and output of the synthetic tests for different frequencies.
+
+<a href="img/Q-Checkerboard_18_Hz_H.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/Q-Checkerboard_18_Hz_H.png]] </a>
