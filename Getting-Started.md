@@ -1,35 +1,88 @@
+# Getting Started
+
 ## Contents
+1. [System requirements](#system-requirements)
+2. [Installation](#installation)
+3. [Run a sample dataset](#run-a-sample-dataset)
+4. [Prepare your own data](#prepare-your-own-data)
 
-1. <a href="#checks">Checks</a>
-1. <a href="#data">&ldquo;Data&rdquo;</a>
+---
 
-<a name="checks" />
+## System requirements
 
-## Checks
+| Requirement | Detail |
+|---|---|
+| MATLAB | R2025b or later |
+| Operating system | macOS, Linux, Windows |
+| Required toolboxes | Signal Processing, Curve Fitting, Image Processing, Mapping, Optimization and Global Optimization |
+| Recommended toolbox | Parallel Computing (significant speed-up for large datasets) |
 
-The program works on Mac, Linux and Windows systems equipped with Matlab version R2017a or higher.
+MuRAT bundles all additional dependencies in `Utilities_Matlab/` and adds them to the MATLAB path automatically on startup. No manual `addpath` calls are needed.
 
-Necessary Toolboxes: Signal Processing, Curve Fitting, Image Processing and Mapping. The Parallel Computing Toolbox is recommended for speed.
+---
 
-Custom toolboxes not included in standard Matlab installations are also provided with the package. These are:
+## Installation
 
-1. Routines to read SAC files created by Zhigang Peng and available from [his SAC tutorial page](http://geophysics.eas.gatech.edu/classes/SAC/).
-2. The [Regularization Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/52-regtools?s_tid=prof_contriblnk) created by Per Christian Hansen and available from Matlab File Exchange.
-3. The [IRTools](https://github.com/jnagy1/IRtools/tree/ebd70d4036c3cd8c82fc1e17033351491fddf11f), included in MuRAT as a zipped folder.
-4. Functions from the [Geometry and Image-Based Bioengineering add-On for MATLAB](https://github.com/gibbonCode/GIBBON).
-5. MuRAT routines to help with data processing, as explained in the [???] folder.
+### Option 1 — Clone (recommended)
 
-<a name="data" />
+```bash
+git clone https://github.com/LucaDeSiena/MuRAT.git
+cd MuRAT
+```
 
-## Data
+Work in this local folder. Do not run MuRAT from inside your GitHub Desktop sync folder; keep the cloned repo clean and copy the folder elsewhere for each project.
 
-Three sample datasets (Mount St. Helens, Romania, and Toba) are included and allow the user to obtain sample models. The  datasets work with the three corresponding *input.mlx* files that show examples of what the user can obtain with the code.
+### Option 2 — Download ZIP
 
-Open one of the three input.mlx files, providing a step-by-step explanation of all inputs (*Murat_inputMSH.mlx*, *Murat_inputRomania.mlx*, or *Murat_inputToba.mlx*) and create your own.
+Download the latest release from the [Releases page](https://github.com/LucaDeSiena/MuRAT/releases) and unzip it anywhere on your system.
 
-MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored into a single folder and corrected for the instrument function. The files must have populated headers. Your SAC headers get tested anyway and the result is shown in an excel file. The code takes from the header the following fields:
+### Option 3 — MATLAB Online
 
-1. The P-wave picking in the reference time of the waveform;
-2. The coordinates of the event;
-3. The coordinates of the station;
-4. The origin time of the event (optional).
+Click the **Open in MATLAB Online** badge on the repository homepage to run MuRAT directly in a browser without a local installation.
+
+---
+
+## Run a sample dataset
+
+Three complete example datasets are included:
+
+| Dataset | Input file | Area | Notes |
+|---|---|---|---|
+| Mount St. Helens | `Murat_inputMSH.m` | Cascade Range, USA | 1-component, 3D velocity model |
+| Romania | `Murat_inputRomania.m` | Vrancea seismic zone | 3-component, 1D velocity model |
+| Toba | `Murat_inputToba.m` | Sumatra supervolcano | 3-component, 1D velocity model |
+
+**Steps:**
+
+1. Open MATLAB and change the working directory to the MuRAT folder.
+2. Open `MuRAT.m` (or `MuRAT.mlx` for the Live Script version).
+3. Run the file. A dialog will ask you to select an input file — choose one of the three examples above.
+4. MuRAT will create a results folder (e.g. `MSH/`) in the working directory.
+
+Expected runtime on a laptop with 4 cores: ~4 s (MSH, parallel) or ~15 s (MSH, sequential).
+
+---
+
+## Prepare your own data
+
+MuRAT requires SAC files corrected for instrument response, stored in a single folder. The following SAC header fields must be populated:
+
+| Field | Content | Unit | Required? |
+|---|---|---|---|
+| `a` (or your `PTime`) | P-wave pick in waveform reference time | seconds | **Yes** |
+| `t0` (or your `STime`) | S-wave pick | seconds | Optional |
+| `o` (or your `originTime`) | Origin time | seconds | Optional |
+| `evla`, `evlo` | Event latitude, longitude | degrees | **Yes** |
+| `evdp` | Event depth | **kilometres** | **Yes** |
+| `stla`, `stlo` | Station latitude, longitude | degrees | **Yes** |
+| `stel` | Station elevation | **metres** | **Yes** |
+
+> **Note:** depth must be in kilometres and station elevation in metres — these are the most common unit errors.
+
+Use `Murat_testAll.m` (in `Utilities_Matlab/MyUtilities/`) to check all headers before running the full analysis:
+
+```matlab
+Murat_testAll('path/to/your/sac_folder');
+```
+
+This produces `DataHeaders.xlsx` listing every header field per file, so you can spot missing or incorrectly populated fields before investing time in the full run.

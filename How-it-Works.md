@@ -1,60 +1,116 @@
+# How it Works
+
 ## Contents
+1. [Overall workflow](#overall-workflow)
+2. [Stage 1 — Checks and setup](#stage-1--checks-and-setup)
+3. [Stage 2 — Data processing and forward modelling](#stage-2--data-processing-and-forward-modelling)
+4. [Stage 3 — Tomographic inversion](#stage-3--tomographic-inversion)
+5. [Stage 4 — Plotting and output](#stage-4--plotting-and-output)
+6. [The three attenuation methods](#the-three-attenuation-methods)
 
-1. <a href="#Flow">Flow Chart</a>
-1. <a href="#Download">Download</a>
-1. <a href="#PrepareData">Prepare Data</a>
-1. <a href="#Testing">Testing</a>
-1. <a href="#Results">Results</a>
+---
 
-<a name='Flow'/>
+## Overall workflow
 
-## Flow Chart
+```
+MuRAT.m
+  │
+  ├─ Murat_checks.m        ← validate inputs, build grid, load velocity model
+  │
+  ├─ Murat_data.m          ← read SAC files, measure attenuation attributes
+  │   (or Murat_dataParallelized.m)
+  │
+  ├─ Murat_inversion.m     ← build kernels/rays, run Tikhonov / FISTA inversions
+  │                            run checkerboard and spike tests
+  └─ Murat_plot.m          ← generate all figures and save results
+```
 
-The following diagram shows a possible workflow to obtain attenuation maps with MuRAT:
+Each stage saves a `.mat` checkpoint in the `temp/` folder so a crash in a later stage does not require re-running earlier ones.
 
-<a href="img/murat_flow.png">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png]] </a>
+---
 
-The following sections will explain this flow in greater detail:
+## Stage 1 — Checks and setup
 
-1. <a href="#flow1">Download `MuRAT` and read the `readme.txt`</a>
-1. <a href="#flow2">Prepare data</a>
-1. <a href="#flow3">Look at testing results</a>
-1. <a href="#flow4">Look at the results</a>
+**Entry point:** `Murat_checks.m`
 
-<a name="Download"/>
+1. Builds the filtered `addpath` list from `Utilities_Matlab/` (excludes `.git`, `.svn`, `private`, hidden folders, and folders with no `.m` files).
+2. Validates or creates the output folder tree (`Results/`, `Tests/`, `Checkerboard/`, `Spike/`, `TXT/`, …).
+3. Calls `Murat_testData` on every SAC file in the data folder:
+   - reads headers with `fget_sac`
+   - checks P-pick, event coordinates and station coordinates (mandatory — raises `error`)
+   - checks origin time and S-pick (optional — sets `flag`)
+   - writes `DataHeaders.xlsx`
+4. Loads and interpolates the velocity model onto the inversion grid (`Murat_modv1D` or `Murat_modv3D`).
+5. Computes grid geometry in metres using the WGS-84 ellipsoid.
 
-### 1. Download `MuRAT` and read the `readme.txt`
+---
 
-The first step is to download `MuRAT` from `GitHub` at <https://github.com/LucaDeSiena/MuRAT>. If you are forking the code using GitHub Desktop, remember not to work in the GitHub folder: this must always give you the original code. MuRAT is constantly updated and you likely want to fetch solved bugs and new features upsteam. Create a test folder and start looking at the `readme.txt`e file. The file details all the steps necessary to build the input file. However, this wiki contains a [Create Input Page](https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files) dedicated to building your own input file for a given dataset.
+## Stage 2 — Data processing and forward modelling
 
-<a name="PrepareData"/>
+**Entry point:** `Murat_data.m` / `Murat_dataParallelized.m`
 
-### 2. Prepare Data
+For each SAC file:
 
-The second step is to prepare your data. MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored into a single folder and corrected for the instrument function:
+1. **Load waveform** — `Murat_sisma` reads the file; `Murat_envelope` computes the smoothed energy envelope.
+2. **Pick measurements:**
+   - `Murat_peakDelay` — finds the delay between P-arrival and the envelope peak.
+   - `Murat_Qc` — fits the coda decay in the chosen lapse-time window (linearised or non-linear).
+   - `Murat_body` — measures direct-wave and coda energy for coda normalisation.
+3. **Ray tracing** — `Murat_tracing` → `Murat_bending` → `Murat_rays` bends rays through the velocity model and computes ray-segment lengths in each grid cell.
+4. **Sensitivity kernels** — `Murat_kernels` → `Murat_diffusion` computes 3D diffusive kernels (Paasschens function) for Qc imaging.
+5. **Declustering** (optional) — `Murat_declustering` selects the best waveform per sub-cell.
 
-<a href="img/Murat_sacData">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/Murat_sacData.png]] </a>
+---
 
-The files must have populated headers. Your SAC headers get tested anyway and the result is shown in an excel file named `Header.xls`.
+## Stage 3 — Tomographic inversion
 
-<a href="img/DataHeader">[[https://github.com/LucaDeSiena/MuRAT/blob/master/img/DataHeader.png]] </a>
+**Entry point:** `Murat_inversion.m`
 
-However, the folder `Utilities_Matlab` contains the function `Murat_testAll`. Use it with the path of the data folder to obtain `Header.xls` and check that the following fields are correct:
-***a)*** The P-wave picking in the reference time of the waveform (in seconds);
-***b)*** The coordinates of the event in degrees - beware, *the earthquake depth must be in kilometers*;
-***c)*** The coordinates of the station - beware, *the station elevation must be in meters*;
-***d)*** The origin time of the event (optional) in seconds.
+For each frequency:
 
-You can use the utility `Murat_changeHdr.m`, located in the `Utilities_Matlab`, to change the header of single files.
+1. **Peak delay** — `Murat_retainPeakDelay` assembles the data vector and ray matrix; the map is produced by a weighted least-squares regionalization.
+2. **Qc inversion** — `Murat_inversionQc` → `Murat_tikhonovQc` solves the linear system with Tikhonov regularisation (Regutools) or `Murat_tikhonov_nonneg_fista` (non-negative FISTA).
+3. **Q inversion** — `Murat_inversionQ` → `Murat_tikhonovQ` follows the same structure for direct-wave attenuation.
+4. **Synthetic tests** — `Murat_checkerboard3D` builds the checkerboard input; `Murat_inputTesting` creates the spike input; both are run through the same inversion pipeline and saved for comparison.
 
-<a name="Testing" />
+---
 
-### 3. Look at testing results
+## Stage 4 — Plotting and output
 
-After you run the code, look at the folder `Results/Tests`. Inside, you will find several figures that allow you to test how good your data and inversion are. Go to the page [Testing](https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png) to undertsand how to read these figures.
+**Entry point:** `Murat_plot.m`
 
-<a name="Results" />
+- `Murat_imageRays` — ray coverage in 3D.
+- `Murat_imageKernels` — kernel coverage per frequency.
+- `Murat_imageCheckPeakDelay`, `Murat_imageCheckQc`, `Murat_imageCheckCN` — analysis / QC figures.
+- `Murat_image3D`, `Murat_image3D_2panels` — 3D model slices.
+- `Murat_imageParameters` — multi-frequency parameter maps.
+- `Murat_imageQcFrequency` — Qc vs frequency analysis.
+- Text files written to `TXT/` in the format `[Lat, Lon, Altitude_m, Value, HitFlag]`.
 
-### 4. Look at results
+---
 
-After you run the code, look at the oher folder created by the Testing.Go to the page [Results](https://github.com/LucaDeSiena/MuRAT/blob/master/img/murat_flow.png) to undertsand how to read these figures and files.
+## The three attenuation methods
+
+### Peak delay (scattering proxy)
+
+The delay between the P-wave arrival and the envelope peak grows with increasing forward scattering. MuRAT measures this delay and maps it via ray-traced sensitivity paths. A linear increase with travel time is the key diagnostic (see [Testing](Testing)).
+
+**Key references:** Takahashi et al. 2007 GJI; De Siena et al. 2016 EPSL.
+
+### Coda attenuation Qc (absorption proxy)
+
+The coda envelope decays as:
+
+```
+E(t) ∝ t^(-n) · exp(-ω·t / Qc)
+```
+
+MuRAT measures Qc per source–receiver pair using either a linearised log-fit or a non-linear grid search, then inverts the observations using 3D diffusive sensitivity kernels (the Paasschens function). An approximately constant Qc with ray length is the key diagnostic.
+
+**Key references:** De Siena et al. 2016 EPSL; Del Pezzo et al. 2018 Geosciences; Napolitano et al. 2020.
+
+### Direct-wave attenuation Q (total attenuation)
+
+The coda-normalisation method removes source and site effects by dividing direct-wave energy by coda energy measured in the same window. The normalised log-amplitude decays linearly with travel time, with slope proportional to Q⁻¹. MuRAT inverts this slope using ray-traced sensitivity.
+
+**Key references:** De Siena et al. 2014 JVGR; De Siena et al. 2017 Scientific Reports.

@@ -1,8 +1,24 @@
-* [Home](https://github.com/LucaDeSiena/MuRAT/wiki)
-* [Getting Started](https://github.com/LucaDeSiena/MuRAT/wiki/Getting-Started)
-* [How it Works](https://github.com/LucaDeSiena/MuRAT/wiki/How-it-Works)
-* [How To Use](https://github.com/LucaDeSiena/MuRAT/wiki/How-To-Use)
-* [Input Files](https://github.com/LucaDeSiena/MuRAT/wiki/Input-Files)
-* [Testing](https://github.com/LucaDeSiena/MuRAT/wiki/Testing)
-* [FAQ : General](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20General)
-* [FAQ : Operational](https://github.com/LucaDeSiena/MuRAT/wiki/FAQ%20:%20Operational)
+**MuRAT 4.0 Wiki**
+
+---
+
+**Getting started**
+- [Home](Home)
+- [Installation](Getting-Started)
+- [Quick-start example](Quick-Start)
+
+**Using MuRAT**
+- [How it works](How-it-Works)
+- [How to use](How-To-Use)
+- [Input files](Input-Files)
+- [Output files](Output-Files)
+
+**Validation**
+- [Testing](Testing)
+- [FAQ — General](FAQ-General)
+- [FAQ — Operational](FAQ-Operational)
+
+**Reference**
+- [Code map](Code-Map)
+- [Contributing](Contributing)
+- [History](History)
