@@ -12,7 +12,7 @@
 
 | Requirement | Detail |
 |---|---|
-| MATLAB | R2025b or later |
+| MATLAB | R2021b or higher (back-tested on R2020b and R2021b) |
 | Operating system | macOS, Linux, Windows |
 | Required toolboxes | Signal Processing, Curve Fitting, Image Processing, Mapping, Optimization and Global Optimization |
 | Recommended toolbox | Parallel Computing (significant speed-up for large datasets) |
@@ -50,7 +50,7 @@ Three complete example datasets are included:
 |---|---|---|---|
 | Mount St. Helens | `Murat_inputMSH.m` | Cascade Range, USA | 1-component, 3D velocity model |
 | Romania | `Murat_inputRomania.m` | Vrancea seismic zone | 3-component, 1D velocity model |
-| Toba | `Murat_inputToba.m` | Sumatra supervolcano | 3-component, 1D velocity model |
+| Toba | `Murat_inputToba.m` | Sumatra supervolcano (860 waveforms, 2008) | 3-component, 1D velocity model |
 
 **Steps:**
 

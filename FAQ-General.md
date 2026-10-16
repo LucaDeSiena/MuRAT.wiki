@@ -21,7 +21,7 @@ The scientific methods and input format are backward-compatible with MuRAT3.
 Yes. Set `Murat.input.workers = []` to run sequentially. Parallel processing is optional — it typically reduces data-processing time by 3–4× on an 8-core machine but is not required for correctness.
 
 ## What data formats does MuRAT support?
-Only SAC (Seismic Analysis Code) binary format. MuRAT uses the `fget_sac` routine from Zhigang Peng's SAC tutorial library (`Utilities_Matlab/MatSAC/`) and `fread_sac` from the F_SAC library (`Utilities_Matlab/F_SAC/`). Convert your data to SAC using ObsPy, SAC, or IRIS tools before using MuRAT.
+Only SAC (Seismic Analysis Code) binary format. MuRAT uses a MIT-licensed `fget_sac.m` (MuRAT Authors 2026) in `Utilities_Matlab/MatSAC/`, and `fread_sac` from the F_SAC library (`Utilities_Matlab/F_SAC/`). Convert your data to SAC using ObsPy, SAC, or IRIS tools before using MuRAT.
 
 ## Can MuRAT handle ocean-bottom seismometer (OBS) data?
 In principle yes, if the SAC headers are correctly populated. Set station elevation to a negative value in metres (depth below sea level). Ray tracing and kernel computation work in 3D, so submarine paths are handled geometrically. Check that your velocity model covers the relevant depth range.

@@ -15,8 +15,11 @@
   - Removal of all GPL-licensed dependencies (GIBBON replaced by MIT code)
   - Improved SAC header validation without `eval()`
   - `CITATION.cff`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `THIRD_PARTY_NOTICES.md`
-  - Support for MATLAB R2025b Live Script (`.mlx`) input files
+  - Support for MATLAB Live Script (`.mlx`) input files (R2021b+)
+  - MIT-licensed `fget_sac.m` reimplementation replacing unlicensed MatSAC files
+  - Back-tested on MATLAB R2020b and R2021b via GitHub Actions
   - Improved parallelisation and checkpoint-based restart
   - New Zenodo DOI: [10.5281/zenodo.23170041](https://doi.org/10.5281/zenodo.23170041)
+  - JOSS paper submitted (2026)
 
 MuRAT 3.0 is archived at: Luca De Siena et al. (2026). LucaDeSiena/MuRAT: Legacy MuRAT3.0 Code (v3.26.01.20). Zenodo. <https://doi.org/10.5281/zenodo.18314469>

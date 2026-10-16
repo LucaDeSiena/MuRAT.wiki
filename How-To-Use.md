@@ -29,7 +29,7 @@ The hypotheses behind peak-delay imaging is that peaks increase vs travel times.
 
 Coda attenuation must be constant with increasing ray length to interpret values of Qc as absorption. MuRAT outputs this simple variation for a first-order check on the data. A constant Qc does not mean that the field is diffusive, but indicates that equipartition is likely taking place.
 
-We perform the inversion using the external packages <a href="http://www2.compute.dtu.dk/~pcha/Regutools/">regtools</a> and their evolution for iterative regularisation, the <a href="http://people.compute.dtu.dk/pcha/IRtools/">IRTools</a>. The Picard condition gives a first glance at how many coda-attenuation parameters will be solved by the inversion in space.
+MuRAT4 performs inversion using either <a href="http://www2.compute.dtu.dk/~pcha/Regutools/">regtools</a> (Tikhonov) or MATLAB's built-in Optimization and Global Optimization Toolboxes (particle swarm, simulated annealing, genetic algorithm). The Picard condition gives a first glance at how many coda-attenuation parameters will be solved by the inversion in space.
 
 <a name='Direct'/>
 
@@ -40,4 +40,4 @@ The coda-normalisation method requires the use of direct waves that decay linear
 <a name='Damping'/>
 
 ### Damping
-The inversion for Qc and Q requires to set damping and/or smoothing parameters for each frequency. The **L\_curve** figures show the relation between residual and norm of the solution, if using the *regtools*. Nevertheless, it is more sensible to employ the *IRTools* , as they offer much better stability for large inversion problems and allow visualising a cost function considering both damping and smoothing.
+The inversion for Qc and Q requires to set damping and/or smoothing parameters for each frequency. The **L\_curve** figures show the relation between residual and norm of the solution, if using the *regtools*. MuRAT4 also supports iterative global optimisation methods (particle swarm, simulated annealing, genetic algorithm) via MATLAB's Optimization and Global Optimization Toolboxes, which visualise a cost function through the iteration process.

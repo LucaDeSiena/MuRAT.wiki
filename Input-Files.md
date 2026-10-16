@@ -23,7 +23,7 @@ The .mlx format in Matlab allows rich commenting and documenting of Matlab comma
 
 ### General
 
-This sections sets the path of the data directory, defines the name of the folder where results will be stored, and, if the user wants to use a parallelized or sequential inversion, how many cores are used. These fields are set at the beginning and never changed, except *Murat.input.workers*. The first run should always be sequential (set it to **[]**). Only tThe sequential run must be used to debug the code. While MuRAT has several embedded error messages, it is often necessary to stop the run especially during data processing (see the ***Debug*** page). The debug function in Matlab does not allow pinpointing the incorrect waveform with a parallelised processing. However, it is recommended to perform the final runs in parallelised mode: the parallelised processing reduces computational time from ∼ 15 s to ∼ 4 s for the MSH dataset.
+This sections sets the path of the data directory, defines the name of the folder where results will be stored, and, if the user wants to use a parallelized or sequential inversion, how many cores are used. These fields are set at the beginning and never changed, except *Murat.input.workers*. The first run should always be sequential (set it to **[]**). The sequential run must be used to debug the code. While MuRAT has several embedded error messages, it is often necessary to stop the run especially during data processing (see the ***Debug*** page). The debug function in Matlab does not allow pinpointing the incorrect waveform with a parallelised processing. However, it is recommended to perform the final runs in parallelised mode: the parallelised processing reduces computational time from ∼ 15 s to ∼ 4 s for the MSH dataset.
 
 <a name='Waveform data'/>
 
@@ -45,7 +45,7 @@ There are three methods to measure coda attenuation: using a constant start time
 
 If the user has no idea of albedo or extinction length, he/she can use published values for the area or the crust. *Murat.input.kernelTreshold* must be set to find a compromise between accuracy of the kernels and computational costs. Setting it to 1 solves the forward kernels on the same grid used in the inversion: this is typically too coarse, e.g., to interpolate the poles of the kernes at source and station. The minimum value is set to two, with 4/8 providing the most accurate results.
 
-While the standard practice is to linearise the inversion by taking the logarithm of the envelope, the user can choose a non-linear approach. In the first case, the minimum accuracy is set with *Murat.input.fitTresholdLinear*, representing the Paerson coefficient relative to a line. The advice is to set it to a very low value (e.g., 0.1) as this measurement will be used anyway to weight the inversion. In the non-linear case, the weight is given by the PDF of the misfit.
+While the standard practice is to linearise the inversion by taking the logarithm of the envelope, the user can choose a non-linear approach. In the first case, the minimum accuracy is set with *Murat.input.fitTresholdLinear*, representing the Pearson coefficient relative to a line. The advice is to set it to a very low value (e.g., 0.1) as this measurement will be used anyway to weight the inversion. In the non-linear case, the weight is given by the PDF of the misfit.
 
 <a name='Direct'/>
 
@@ -65,6 +65,6 @@ The extension and number of nodes of the inversion grid are often changed throug
 
 ### Inversion
 
-The user choses if using the Regtools (*Murat.input.inversionMethod$ = 'Tikhonov'*) or IR Tools ( = *'Iterative'* or *'Hybrid'*), the two packages included in the code and necessary to invert for direct and coda attenuation. After the first run of MuRAT, a new folder (*Test*) will provide several figures that show either the residual vs norm function or a cost function that must be minimised. By selecting the corresponding parameter for each frequency, the user dampens the inversion.
+The user choses if using Regtools (*Murat.input.inversionMethod = 'Tikhonov'*) or MATLAB's built-in global optimisation solvers (*'Particle'*, *'Annealing'*, *'Genetic'*), available through the Optimization and Global Optimization Toolboxes and necessary to invert for direct and coda attenuation. After the first run of MuRAT, a new folder (*Test*) will provide several figures that show either the residual vs norm function or a cost function that must be minimised. By selecting the corresponding parameter for each frequency, the user dampens the inversion.
 
 The other inputs define the multiplication factor of the checkerboard test relative to node spacing (2 or 4) and the values of the alternating checkerboard anomalies. The inputs for the spike test define its location and value.
