@@ -7,9 +7,9 @@ All executable functions live in `bin/`. Utility and third-party code lives in `
 | File | Role |
 |---|---|
 | `MuRAT.m` | Main script — path setup, parallel pool, stage orchestration, checkpointing |
-| `Murat_inputMSH.m` / `.mlx` | Example input — Mount St. Helens |
-| `Murat_inputRomania.m` / `.mlx` | Example input — Romania |
-| `Murat_inputToba.m` / `.mlx` | Example input — Toba |
+| `Murat_inputMSH.m` | Example input — Mount St. Helens |
+| `Murat_inputRomania.m` | Example input — Romania |
+| `Murat_inputToba.m` | Example input — Toba |
 
 ---
 
@@ -74,7 +74,8 @@ All executable functions live in `bin/`. Utility and third-party code lives in `
 | `Murat_inversionQ` | Assemble Q system and call regularisation solver |
 | `Murat_tikhonovQ` | Tikhonov regularisation for Q (Regutools backend) |
 | `Murat_tikhonov_nonneg_fista` | Non-negative Tikhonov via FISTA (for Qc) |
-| `Murat_lsqlinQmean` | Mean-constrained least-squares solve |
+| `Murat_lsqlinQmean` | Average Q from coda-normalised energies; diffusion constant fixed (`'Theoretical'`) or estimated (`'Inverted'`) |
+| `Murat_codaConstant` | Coda constant per ray from the diffusion model |
 | `Murat_smoothing` | Build Laplacian smoothing matrix |
 | `Murat_hitmap` | Compute hit-count maps from ray or kernel matrices |
 | `Murat_checkerboard3D` | Build 3D checkerboard pattern for synthetic test (MIT-licensed) |

@@ -56,11 +56,11 @@ Qc should be approximately constant with travel time or ray length. This confirm
 
 ### Coda-normalisation analysis (`CN_Analysis_*Hz.tif`)
 
-The normalised log direct-wave energy should decrease linearly with travel time. The figure shows data (black circles) overlaid on the analytical forward model (red stars).
+The normalised log direct-wave energy, corrected for the coda constant of each ray, should decrease linearly with travel time. The figure shows the corrected data (black circles) overlaid on the line −t·Q⁻¹ given by the average Q (red line).
 
 ![Coda-normalisation analysis](https://github.com/LucaDeSiena/MuRAT/blob/master/img/CN_analysis_MSH.png)
 
-**Pass:** data cluster around the red-star trend.
+**Pass:** data cluster around the red line.
 **Fail (action):**
 - Data above the trend → reduce `tresholdNoise` to discard low-SNR waveforms.
 - Data scattered with no trend → check that `bodyWindow` is not too large (picks up multiple phases).

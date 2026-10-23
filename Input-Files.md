@@ -1,6 +1,6 @@
 ## Contents
 
-1. <a href="#InputMLX">Input MLX Files</a>
+1. <a href="#InputMLX">Input Files</a>
 1. <a href="#Video">Video</a>
 1. <a href="#General">General Fields</a>
 1. <a href="#PeakDelay">Peak Delay</a>
@@ -11,9 +11,9 @@
 
 <a name='InputMLX'/>
 
-## Input MLX Files
+## Input Files
 
-The .mlx format in Matlab allows rich commenting and documenting of Matlab commands. After providing SAC data in the correct format, building these input files becomes the most important and time-consuming activity for the user. Probably the best way to undrstand how to set up your input is to just adapt one of the three examples (*Murat_inputMSH.mlx*; *Murat_inputRomania.mlx*; *Murat_inputToba.mlx*) to your dataset. Below there is a video of how to do so and a description of each field in the files.
+The example input files are MATLAB live scripts saved in the plain-text *.m* format: MATLAB R2025a or later opens them as live scripts with formatted comments, while older versions show them as ordinary scripts with the comments as text. MuRAT also accepts input files saved as *.mlx*. After providing SAC data in the correct format, building these input files becomes the most important and time-consuming activity for the user. Probably the best way to understand how to set up your input is to just adapt one of the three examples (*Murat_inputMSH.m*; *Murat_inputRomania.m*; *Murat_inputToba.m*) to your dataset. Below there is a video of how to do so and a description of each field in the files.
 
 <a name='Video'/>
 
@@ -44,6 +44,8 @@ Setting the minimum and, especially, the maximum allows avoiding tracking phases
 There are three methods to measure coda attenuation: using a constant start time (*'Constant'*), the peak amplitude (*'Peak'*) and a number multiplied by the travel time (*'Travel'*). The standard practice is to use the last option (e.g., *2tS*), however, coherent waves are often still in the corresponding window. The *'Peak'* option is used with active data in volcanics, as in that case the waveform becomes rapidly diffusive.
 
 If the user has no idea of albedo or extinction length, he/she can use published values for the area or the crust. *Murat.input.kernelTreshold* must be set to find a compromise between accuracy of the kernels and computational costs. Setting it to 1 solves the forward kernels on the same grid used in the inversion: this is typically too coarse, e.g., to interpolate the poles of the kernes at source and station. The minimum value is set to two, with 4/8 providing the most accurate results.
+
+*Murat.input.diffusionConstant* decides how the diffusion constant D enters the coda-normalisation method used for direct-wave attenuation. With *'Theoretical'*, D is fixed to v/(3 B0 Le⁻¹) from *Murat.input.albedo*, *Murat.input.iExtinctionLength* and *Murat.input.averageVelocityS*, and only the average Q is inverted. With *'Inverted'* (the default), MuRAT estimates D from the energy ratios and prints it next to the theoretical value: comparing the two shows the trade-off between diffusivity and total attenuation.
 
 While the standard practice is to linearise the inversion by taking the logarithm of the envelope, the user can choose a non-linear approach. In the first case, the minimum accuracy is set with *Murat.input.fitTresholdLinear*, representing the Pearson coefficient relative to a line. The advice is to set it to a very low value (e.g., 0.1) as this measurement will be used anyway to weight the inversion. In the non-linear case, the weight is given by the PDF of the misfit.
 

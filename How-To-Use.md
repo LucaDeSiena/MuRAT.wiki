@@ -35,7 +35,7 @@ MuRAT4 performs inversion using either <a href="http://www2.compute.dtu.dk/~pcha
 
 ### Body-wave attenuation
 
-The coda-normalisation method requires the use of direct waves that decay linearly with travel time (hypocentral distance). The coda-normalisation analysis figure shows how its normalised logarithm decays for increasing travel time (upper panel). The data (black circles) are compared to the analytical forward with average attenuation measured on the data (red stars). The middle panel shows the behaviour of direct energy Without normalisation and correction for the velocity model. The inversion is tested with the usual Picard condition, showing that, for the chosen parametrisation, more than half of the parameters is solved.
+The coda-normalisation method requires the use of direct waves that decay linearly with travel time (hypocentral distance). The coda-normalisation analysis figure shows how its normalised logarithm decays for increasing travel time (upper panel). The data (black circles), corrected for the coda constant of each ray, are compared to the line given by the average attenuation measured on the data (red line). The lower panel shows the direct energy against travel time on logarithmic axes, without normalisation.
 
 <a name='Damping'/>
 

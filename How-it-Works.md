@@ -111,6 +111,6 @@ MuRAT measures Qc per source–receiver pair using either a linearised log-fit o
 
 ### Direct-wave attenuation Q (total attenuation)
 
-The coda-normalisation method removes source and site effects by dividing direct-wave energy by coda energy measured in the same window. The normalised log-amplitude decays linearly with travel time, with slope proportional to Q⁻¹. MuRAT inverts this slope using ray-traced sensitivity.
+The coda-normalisation method removes source and site effects by dividing direct-wave energy by coda energy measured in the coda window. The coda energy is modelled as diffusive, so each source–receiver pair has a coda constant that depends on the diffusion constant D, the ray length and Qc (`Murat_codaConstant`). After removing it, the normalised log-energy decays linearly with travel time, with slope Q⁻¹. D is either fixed to v/(3 B0 Le⁻¹) or estimated from the data (`Murat.input.diffusionConstant`). MuRAT then inverts the residual data using ray-traced sensitivity.
 
 **Key references:** De Siena et al. 2014 JVGR; De Siena et al. 2017 Scientific Reports.

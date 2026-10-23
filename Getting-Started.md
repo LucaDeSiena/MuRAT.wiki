@@ -55,7 +55,7 @@ Three complete example datasets are included:
 **Steps:**
 
 1. Open MATLAB and change the working directory to the MuRAT folder.
-2. Open `MuRAT.m` (or `MuRAT.mlx` for the Live Script version).
+2. Open `MuRAT.m`.
 3. Run the file. A dialog will ask you to select an input file — choose one of the three examples above.
 4. MuRAT will create a results folder (e.g. `MSH/`) in the working directory.
 

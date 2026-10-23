@@ -27,7 +27,7 @@ Only SAC (Seismic Analysis Code) binary format. MuRAT uses a MIT-licensed `fget_
 In principle yes, if the SAC headers are correctly populated. Set station elevation to a negative value in metres (depth below sea level). Ray tracing and kernel computation work in 3D, so submarine paths are handled geometrically. Check that your velocity model covers the relevant depth range.
 
 ## What are albedo and extinction length?
-Albedo (B0) and inverse extinction length (Le⁻¹) are scattering parameters that describe how energy is partitioned between scattering and absorption. They are required inputs for the Paasschens kernel. Use published regional values (e.g. from Multiple Lapse-Time Window Analysis — MLTWA) as a starting point. The sensitivity of results to these parameters is discussed in Del Pezzo et al. 2018 (Geosciences).
+Albedo (B0) and inverse extinction length (Le⁻¹) are scattering parameters that describe how energy is partitioned between scattering and absorption. They are required inputs for the Paasschens kernel and set the diffusion constant D = v/(3 B0 Le⁻¹) used in the coda-normalisation method. With `Murat.input.diffusionConstant = 'Inverted'`, MuRAT also estimates D from the data and prints it next to this theoretical value. Use published regional values (e.g. from Multiple Lapse-Time Window Analysis — MLTWA) as a starting point. The sensitivity of results to these parameters is discussed in Del Pezzo et al. 2018 (Geosciences).
 
 ## How do I cite MuRAT?
 Use the Zenodo DOI and the method paper(s) for the technique you used. See [CITATION.cff](https://github.com/LucaDeSiena/MuRAT/blob/master/CITATION.cff) and the full reference list in the [README](https://github.com/LucaDeSiena/MuRAT#citing-murat).
