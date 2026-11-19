@@ -11,7 +11,6 @@ MSH/
 │   ├── PeakDelay/         ← Peak-Delay-3D_F_Hz_ maps
 │   ├── Qc/                ← Qc-3D_F_Hz maps
 │   ├── Q/                 ← Q-3D_F_Hz maps
-│   ├── Parameter/         ← empty (not written by the current pipeline)
 │   └── Qc_vs_frequency.png
 ├── Tests/
 │   ├── PeakDelay/         ← PD_analysis_F_Hz

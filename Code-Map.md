@@ -102,7 +102,6 @@ All executable functions live in `bin/`. Utility and third-party code lives in `
 | `Murat_imageCheckQc` | Qc analysis figure |
 | `Murat_imageCheckCN` | Coda-normalisation analysis figure |
 | `Murat_imageDeclustering` | Declustering map |
-| `Murat_imageParameters`, `Murat_imageParametersMaps`, `Murat_image3Dparameters` | Parameter maps (not called by the current pipeline) |
 | `Murat_imageQcFrequency` | Qc vs frequency |
 | `Murat_image3D` | 3D model slice figure |
 | `Murat_image3D_2panels` | Two-panel 3D comparison (input vs output) |
