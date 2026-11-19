@@ -25,7 +25,9 @@ MuRAT.m
   └─ Murat_plot.m          ← generate all figures and save results
 ```
 
-Each stage saves a `.mat` checkpoint in the `temp/` folder so a crash in a later stage does not require re-running earlier ones.
+Each stage saves a `.mat` checkpoint in the `temp/` folder (`Murat_checks.mat`, `Murat_forward.mat`, `Murat_inverse.mat`) so a crash in a later stage does not require re-running earlier ones.
+
+With `Murat.input.dampingSweepValues` set, `Murat_dampingRuns.m` runs stages 3 and 4 once per damping value on the same processed data, writing each run to its own folder.
 
 ---
 
@@ -34,7 +36,7 @@ Each stage saves a `.mat` checkpoint in the `temp/` folder so a crash in a later
 **Entry point:** `Murat_checks.m`
 
 1. Builds the filtered `addpath` list from `Utilities_Matlab/` (excludes `.git`, `.svn`, `private`, hidden folders, and folders with no `.m` files).
-2. Validates or creates the output folder tree (`Results/`, `Tests/`, `Checkerboard/`, `Spike/`, `TXT/`, …).
+2. Creates the output folder tree (`Results/`, `Tests/`, `Checkerboard/`, `Spike/`, `TXT/`, …). An existing folder with the same label is renamed `<Label>_old1`, `<Label>_old2`, …
 3. Calls `Murat_testData` on every SAC file in the data folder:
    - reads headers with `fget_sac`
    - checks P-pick, event coordinates and station coordinates (mandatory — raises `error`)
@@ -51,7 +53,7 @@ Each stage saves a `.mat` checkpoint in the `temp/` folder so a crash in a later
 
 For each SAC file:
 
-1. **Load waveform** — `Murat_sisma` reads the file; `Murat_envelope` computes the smoothed energy envelope.
+1. **Load waveform** — `Murat_sisma` reads the file; `Murat_envelope` computes the energy envelope, smoothed over `Murat.input.envelopeSmoothTime` seconds (default 1 s).
 2. **Pick measurements:**
    - `Murat_peakDelay` — finds the delay between P-arrival and the envelope peak.
    - `Murat_Qc` — fits the coda decay in the chosen lapse-time window (linearised or non-linear).
@@ -69,8 +71,10 @@ For each SAC file:
 For each frequency:
 
 1. **Peak delay** — `Murat_retainPeakDelay` assembles the data vector and ray matrix; the map is produced by a weighted least-squares regionalization.
-2. **Qc inversion** — `Murat_inversionQc` → `Murat_tikhonovQc` solves the linear system with Tikhonov regularisation (Regutools) or `Murat_tikhonov_nonneg_fista` (non-negative FISTA).
-3. **Q inversion** — `Murat_inversionQ` → `Murat_tikhonovQ` follows the same structure for direct-wave attenuation.
+2. **Qc inversion** — `Murat_inversionQc` weights the system and, with `'Tikhonov'`, calls `Murat_tikhonovQc`: Regutools computes the L-curve, and `Murat_tikhonov_nonneg_fista` finds the non-negative solution starting from the regionalised starting model. `'Particle'`, `'Annealing'` and `'Global'` use MATLAB's optimisation solvers with a model covariance from `Murat_smoothing`.
+3. **Q inversion** — `Murat_inversionQ` → `Murat_tikhonovQ` follows the same structure for direct-wave attenuation, after `Murat_lsqlinQmean` estimates the average Q and removes the coda constant ray by ray.
+
+   **Regularisation** — damping and Tikhonov smoothing are relative to ‖A‖, the largest singular value of the weighted matrix (`Murat_regulariser`, with the first-difference operator from `Murat_gradientOperator`). `Murat_printRegularisation` prints ‖A‖ and the corresponding absolute weights.
 4. **Synthetic tests** — `Murat_checkerboard3D` builds the checkerboard input; `Murat_inputTesting` creates the spike input; both are run through the same inversion pipeline and saved for comparison.
 
 ---
@@ -83,9 +87,9 @@ For each frequency:
 - `Murat_imageKernels` — kernel coverage per frequency.
 - `Murat_imageCheckPeakDelay`, `Murat_imageCheckQc`, `Murat_imageCheckCN` — analysis / QC figures.
 - `Murat_image3D`, `Murat_image3D_2panels` — 3D model slices.
-- `Murat_imageParameters` — multi-frequency parameter maps.
+- `Murat_imageParametersMaps` — multi-frequency parameter maps.
 - `Murat_imageQcFrequency` — Qc vs frequency analysis.
-- Text files written to `TXT/` in the format `[Lat, Lon, Altitude_m, Value, HitFlag]`.
+- Text files written to `TXT/` in the format `[Lon, Lat, Altitude_m, Value, HitFlag, …]` (see [Output Files](Output-Files)).
 
 ---
 

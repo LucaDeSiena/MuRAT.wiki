@@ -20,6 +20,12 @@
   - Back-tested on MATLAB R2020b and R2021b via GitHub Actions
   - Improved parallelisation and checkpoint-based restart
   - New Zenodo DOI: [10.5281/zenodo.23170041](https://doi.org/10.5281/zenodo.23170041)
+
+- **November 2026** — MuRAT 4.1.0 released:
+  - Damping relative to the inversion matrix, gradient smoothing for Tikhonov, and damping sweeps
+  - Coda-normalisation method with ray-by-ray coda constants and a fixed or inverted diffusion constant
+  - Headless runs and many bug fixes (see the [CHANGELOG](https://github.com/LucaDeSiena/MuRAT/blob/master/CHANGELOG.md))
+  - All versions: Zenodo concept DOI [10.5281/zenodo.13996751](https://doi.org/10.5281/zenodo.13996751)
   - JOSS paper submitted (2026)
 
 MuRAT 3.0 is archived at: Luca De Siena et al. (2026). LucaDeSiena/MuRAT: Legacy MuRAT3.0 Code (v3.26.01.20). Zenodo. <https://doi.org/10.5281/zenodo.18314469>

@@ -49,4 +49,4 @@ results = runtests('Tests');
 table(results)
 ```
 
-The CI workflow (`.github/workflows/run_test.yml`) runs on MATLAB R2025b. If you are on an earlier release, some tests may behave differently.
+The CI workflow (`.github/workflows/run_test.yml`) runs on MATLAB R2021b with base MATLAB only, so tests that need a toolbox or the sample datasets skip there. Run the suite locally with your toolboxes installed to exercise them.

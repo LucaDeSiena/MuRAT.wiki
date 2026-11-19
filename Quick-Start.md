@@ -64,11 +64,10 @@ Open the generated `DataHeaders.xlsx` and confirm that P-picks, coordinates and 
 % Open MuRAT.m and run it, then select your input file when prompted
 ```
 
-Or from the command line:
+Or without the dialog (also for headless or batch runs):
 
 ```matlab
-run('MuRAT.m')
-% → select Murat_input_MyProject.m in the dialog
+inputFile = fullfile(pwd,'Murat_input_MyProject.m'); MuRAT
 ```
 
 ---
@@ -77,9 +76,9 @@ run('MuRAT.m')
 
 Open the `MyProject/Tests/` folder. Before examining results, confirm:
 
-1. **`PD_Analysis_*Hz.tif`** — peak delay increases linearly with travel time ✓
-2. **`Qc_Analysis_*Hz.tif`** — Qc is roughly constant with ray length ✓
-3. **`CN_Analysis_*Hz.tif`** — log direct energy decreases linearly with travel time ✓
+1. **`PeakDelay/PD_analysis_*_Hz.png`** — peak delay increases linearly with travel time ✓
+2. **`Qc/Qc_analysis_*_Hz.png`** — Qc is roughly constant with ray length ✓
+3. **`Q/CN_analysis_*_Hz.png`** — log direct energy, corrected for the coda constant, decreases linearly with travel time ✓
 
 If any of these fail, see [Testing](Testing) for diagnosis.
 
@@ -87,10 +86,15 @@ If any of these fail, see [Testing](Testing) for diagnosis.
 
 ## Step 5 — Set damping and re-run
 
-Open `MyProject/Tests/LCurve/L_curve_*Hz.fig` in MATLAB and identify the corner. Update your input file with the chosen damping values and re-run with `workers = 8` (or your core count) for the final maps.
+Damping is relative to the inversion matrix (since MuRAT 4.1): a value of 1 weighs model norm and data misfit equally, values between 0.01 and 1 are a sensible range, and an empty value means 0.1. Two ways to choose it:
+
+- Open `MyProject/Tests/LCurve/L-curve_Qc_*_Hz.fig` and `L-curve_Q_*_Hz.fig` (Tikhonov only) and identify the corner.
+- Set `Murat.input.dampingSweepValues = [0.03 0.1 0.3];`. Data are processed once, each value is inverted separately, and results go to `MyProject_damp_0p03/`, `MyProject_damp_0p1/`, …
+
+Update `dampingValueQc` and `dampingValueQ` with the chosen values (one per frequency), set `dampingSweepValues = []`, and re-run with `workers = 8` (or your core count) for the final maps.
 
 ---
 
 ## Step 6 — Visualise results
 
-Output text files in `MyProject/TXT/` follow the format `[Lat, Lon, Altitude, Value, HitFlag]` and can be loaded directly into [GeophysicalModelGenerator.jl](https://github.com/JuliaGeodynamics/GeophysicalModelGenerator.jl) or ParaView. See [Output Files](Output-Files) for the full file list.
+Output text files in `MyProject/TXT/` follow the format `[Lon, Lat, Altitude (m), Value, HitFlag]` and can be loaded directly into [GeophysicalModelGenerator.jl](https://github.com/JuliaGeodynamics/GeophysicalModelGenerator.jl) or ParaView. See [Output Files](Output-Files) for the full file list.

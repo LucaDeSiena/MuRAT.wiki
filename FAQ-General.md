@@ -15,7 +15,10 @@ MuRAT4 is a complete rewrite with:
 - Automatic `.mat` save-format selection based on file size
 - Full `CITATION.cff`, `CONTRIBUTING.md`, `CHANGELOG.md` and `THIRD_PARTY_NOTICES.md`
 
-The scientific methods and input format are backward-compatible with MuRAT3.
+The scientific methods are those of MuRAT3, but MuRAT3 input files do not run unchanged: see the migration table in the [CHANGELOG](https://github.com/LucaDeSiena/MuRAT/blob/master/CHANGELOG.md#migrating-a-30-input-file) and start from a 4.x example input.
+
+## What changed in MuRAT 4.1?
+Damping is now relative to the inversion matrix, the Tikhonov inversion supports gradient smoothing, damping sweeps run several damping values on the same processed data, the coda-normalisation method computes the coda constant ray by ray, and MuRAT can run headless. **Damping values from 4.0 input files are not interchangeable** with 4.1 — see [Input Files](Input-Files#Inversion). The full list is in the [CHANGELOG](https://github.com/LucaDeSiena/MuRAT/blob/master/CHANGELOG.md).
 
 ## Can I use MuRAT without the Parallel Computing Toolbox?
 Yes. Set `Murat.input.workers = []` to run sequentially. Parallel processing is optional — it typically reduces data-processing time by 3–4× on an 8-core machine but is not required for correctness.
@@ -30,4 +33,4 @@ In principle yes, if the SAC headers are correctly populated. Set station elevat
 Albedo (B0) and inverse extinction length (Le⁻¹) are scattering parameters that describe how energy is partitioned between scattering and absorption. They are required inputs for the Paasschens kernel and set the diffusion constant D = v/(3 B0 Le⁻¹) used in the coda-normalisation method. With `Murat.input.diffusionConstant = 'Inverted'`, MuRAT also estimates D from the data and prints it next to this theoretical value. Use published regional values (e.g. from Multiple Lapse-Time Window Analysis — MLTWA) as a starting point. The sensitivity of results to these parameters is discussed in Del Pezzo et al. 2018 (Geosciences).
 
 ## How do I cite MuRAT?
-Use the Zenodo DOI and the method paper(s) for the technique you used. See [CITATION.cff](https://github.com/LucaDeSiena/MuRAT/blob/master/CITATION.cff) and the full reference list in the [README](https://github.com/LucaDeSiena/MuRAT#citing-murat).
+Use the Zenodo concept DOI [10.5281/zenodo.13996751](https://doi.org/10.5281/zenodo.13996751) (always the latest version) and the method paper(s) for the technique you used. See [CITATION.cff](https://github.com/LucaDeSiena/MuRAT/blob/master/CITATION.cff) and the full reference list in the [README](https://github.com/LucaDeSiena/MuRAT#citing-murat).

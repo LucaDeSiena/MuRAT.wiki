@@ -1,7 +1,13 @@
 # FAQ — Operational
 
-## MuRAT crashes immediately with "No input file selected"
-You clicked **Cancel** in the file-selection dialog. Re-run `MuRAT.m` and select a valid input `.m` or `.mlx` file when prompted.
+## MuRAT crashes immediately with "No input file selected."
+You clicked **Cancel** in the file-selection dialog. Re-run `MuRAT.m` and select a valid input `.m` or `.mlx` file when prompted, or define `inputFile` before running it (see [Quick Start](Quick-Start)).
+
+## My damping values from MuRAT 4.0 give very different maps
+Since 4.1, damping is relative to the largest singular value ‖A‖ of the inversion matrix. MuRAT prints ‖A‖ for each inversion: divide the old absolute value by it, or start again from the default (empty = 0.1) and the L-curves.
+
+## Warning `MuRAT:fistaMaxIterations`
+The Tikhonov solver reached `MaximumIterations` before converging. This is common with damping below about 0.1. Increase `Murat.input.MaximumIterations` or the damping.
 
 ## Error: "Missing P value in file: …"
 The SAC file listed in the error has a `-12345` P-pick (the SAC missing-value sentinel). Run `Murat_testAll` on your data folder to find all files with missing picks and correct their headers before re-running.
@@ -18,7 +24,8 @@ This usually means:
 
 ## The inversion produces a flat (featureless) map
 Common causes:
-- Damping is too high — re-examine L-curve figures and reduce the damping parameter
+- Damping is too high — re-examine L-curve figures or run a damping sweep (`dampingSweepValues`) and reduce the damping parameter
+- Smoothing is too high — with `'Tikhonov'`, reduce `smoothingValueQc` / `smoothingValueQ` or set them to 0
 - Too few rays hitting each cell — reduce grid node count or expand `origin`/`end` bounds
 - Hit-flag column (column 5 in TXT files) is zero everywhere — check ray coverage figure in `Rays/`
 
@@ -38,14 +45,14 @@ for f in *.SAC; do mv "$f" "${f%.SAC}.sac"; done
 ```
 
 ## The L-curve figure does not show a clear corner
-- Try a wider range of damping values by editing the regularisation parameter sweep in your input file
+- Compare a few damping values directly with `Murat.input.dampingSweepValues` (e.g. `[0.03 0.1 0.3]`) and inspect the maps and synthetic tests
 - If the problem is underdetermined (many more unknowns than observations), the L-curve will be monotone — reduce the number of grid nodes
-- Switch from Tikhonov to `'Iterative'` or `'Hybrid'` inversion method, which can be more stable in this regime
+- Try one of the global optimisation methods (`'Particle'`, `'Annealing'` or `'Global'`), which show a cost function instead of an L-curve
 
 ## Figures are created but invisible
 MATLAB creates them with `Visible = 'off'`. Open with:
 ```matlab
-openfig('MSH/Results/Qc/Qc_6Hz.fig', 'visible')
+openfig('MSH/Results/Qc/Qc-3D_6_Hz.fig', 'visible')
 ```
 Or double-click the `.fig` file in the Current Folder browser, then type `shg` in the command window.
 
