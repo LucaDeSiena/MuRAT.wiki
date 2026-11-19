@@ -87,7 +87,6 @@ For each frequency:
 - `Murat_imageKernels` — kernel coverage per frequency.
 - `Murat_imageCheckPeakDelay`, `Murat_imageCheckQc`, `Murat_imageCheckCN` — analysis / QC figures.
 - `Murat_image3D`, `Murat_image3D_2panels` — 3D model slices.
-- `Murat_imageParametersMaps` — multi-frequency parameter maps.
 - `Murat_imageQcFrequency` — Qc vs frequency analysis.
 - Text files written to `TXT/` in the format `[Lon, Lat, Altitude_m, Value, HitFlag, …]` (see [Output Files](Output-Files)).
 
